@@ -9,9 +9,7 @@ from sub_convert.subscriptions.formats import SubscriptionFormat
 
 
 class RenderConfig(BaseModel):
-    inject_proxy_groups: list[str] = Field(
-        default_factory=lambda: ["🌏️Main Proxy", "⚖Load Balance", "♾️Auto Select"]
-    )
+    inject_proxy_groups: list[str] | None = None
 
 
 class InboundPublishOptions(BaseModel):

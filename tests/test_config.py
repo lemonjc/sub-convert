@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from sub_convert.config import load_config
+from sub_convert.config.models import RenderConfig
 
 
 def test_load_config_resolves_paths() -> None:
@@ -39,3 +40,10 @@ users: []
 
     assert config.template.file_path == tmp_path / "template.yaml"
     assert config.templates.singbox is None
+    assert config.render.inject_proxy_groups is None
+
+
+def test_render_config_accepts_unset_empty_and_null_inject_proxy_groups() -> None:
+    assert RenderConfig().inject_proxy_groups is None
+    assert RenderConfig(inject_proxy_groups=[]).inject_proxy_groups == []
+    assert RenderConfig(inject_proxy_groups=None).inject_proxy_groups is None

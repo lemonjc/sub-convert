@@ -98,6 +98,8 @@ users:
 
 YAML/JSON template sources support exactly one of `file_path` or `url`. `user_agent` is optional per source; when omitted, the service uses global `http_user_agent`. The legacy top-level `template` key is still accepted as the Mihomo template.
 
+Mihomo rendering appends generated proxy names to the template's proxy groups. By default it targets every group: omit `render.inject_proxy_groups`, leave it blank, or set it to `[]`. Provide a list of group names to inject only into those groups.
+
 Local template example:
 
 ```yaml

@@ -77,9 +77,12 @@ def render_subscription(
     if not isinstance(groups, list):
         raise ValueError("template proxy-groups must be a list")
 
-    target_groups = set(render_config.inject_proxy_groups)
+    configured_groups = render_config.inject_proxy_groups
+    target_groups = set(configured_groups) if configured_groups else None
     for group in groups:
-        if not isinstance(group, dict) or group.get("name") not in target_groups:
+        if not isinstance(group, dict):
+            continue
+        if target_groups is not None and group.get("name") not in target_groups:
             continue
         group["proxies"] = _merge_group_proxies(group.get("proxies"), proxy_names)
 

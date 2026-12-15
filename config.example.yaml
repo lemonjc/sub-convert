@@ -12,21 +12,13 @@ http_timeout_seconds: 10
 remote_cache_ttl_seconds: 300
 http_user_agent: "sub-convert/0.1"
 
-render:
-  inject_proxy_groups:
-    - "🌏️Main Proxy"
-    - "🇨🇳China Services"
-    - "🍎Apple"
-    - "🔍Google"
-    - "💻Microsoft"
-    - "🤖AI"
-    - "🌸Bahamut"
-    - "📺Bilibili"
-    - "🎙️Discord"
-    - "🎨Pixiv"
-    - "✈️Telegram"
-    - "⚖Load Balance"
-    - "♾️Auto Select"
+# Optional Mihomo setting: omit, leave blank, or use [] to inject generated
+# proxies into every template proxy group. Name groups to target only those.
+# render:
+#   inject_proxy_groups:
+#     - "🌏️Main Proxy"
+#     - "⚖Load Balance"
+#     - "♾️Auto Select"
 
 servers:
   - id: example-server
